@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sketchfab VR Launcher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f0f11;
+      --surface:   #1a1a1f;
+      --surface2:  #25252d;
+      --border:    #2e2e38;
+      --accent:    #1caad4;
+      --accent-hov:#25c5f5;
+      --text:      #e8e8f0;
+      --muted:     #888899;
+      --radius:    12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      padding: 0 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header svg { flex-shrink: 0; }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── search ─────────────────────────────────────────────────────────── */
+    .search-wrap {
+      padding: 20px 32px 0;
+    }
+
+    #search {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: .95rem;
+      padding: 10px 16px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    #search::placeholder { color: var(--muted); }
+    #search:focus { border-color: var(--accent); }
+
+    /* ── sections ───────────────────────────────────────────────────────── */
+    .section {
+      padding: 32px 32px 0;
+    }
+
+    .section-title {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── grid ───────────────────────────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    /* ── card ───────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color .15s, transform .12s, box-shadow .15s;
+      /* large tap target — min 64 px tall just for the text area */
+      min-height: 200px;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(28,170,212,.18);
+      outline: none;
+    }
+
+    .card:active { transform: translateY(0); }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface2);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .25s;
+    }
+    .card:hover .thumb-wrap img { transform: scale(1.04); }
+
+    /* placeholder shown when image fails */
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface2);
+    }
+    .thumb-placeholder svg { opacity: .25; }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .card-author {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .card-vr-hint {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: .68rem;
+      color: var(--accent);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* hidden state for search filtering */
+    .section.hidden { display: none; }
+    .card.hidden    { display: none; }
+
+    /* ── no-results message ─────────────────────────────────────────────── */
+    #no-results {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 32px;
+      font-size: .95rem;
+    }
+
+    /* ── responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      header { padding: 20px 16px 16px; }
+      .search-wrap { padding: 16px 16px 0; }
+      .section { padding: 24px 16px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Sketchfab-ish goggles icon -->
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="36" height="36" rx="8" fill="#1caad4" fill-opacity=".15"/>
+    <path d="M6 18c0-3.314 2.686-6 6-6h4a6 6 0 0 1 4 1.528A6 6 0 0 1 24 12h0a6 6 0 0 1 6 6v0a6 6 0 0 1-6 6h0a6 6 0 0 1-4-1.528A6 6 0 0 1 16 24h-4a6 6 0 0 1-6-6v0Z" stroke="#1caad4" stroke-width="2" fill="none"/>
+    <circle cx="12" cy="18" r="2.5" fill="#1caad4"/>
+    <circle cx="24" cy="18" r="2.5" fill="#1caad4"/>
+  </svg>
+  <div>
+    <h1>Sketchfab VR Launcher</h1>
+    <p>Tap a model — then hit the goggles icon on Sketchfab to enter VR</p>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="Filter models…" autocomplete="off" spellcheck="false" />
+</div>
+
+<div id="sections-root"></div>
+<p id="no-results">No models match "<span id="no-results-term"></span>"</p>
+
+<script src="links.js"></script>
+<script>
+(function () {
+  const CATEGORY_ORDER = [
+    "Architecture & Heritage",
+    "Nature & Landscape",
+    "Vehicles & Mechanical",
+    "Spaces & Environments",
+    "Science",
+  ];
+
+  const root = document.getElementById("sections-root");
+
+  // ── build DOM ──────────────────────────────────────────────────────────
+  // Group models by category, preserving CATEGORY_ORDER
+  const groups = {};
+  CATEGORY_ORDER.forEach(c => groups[c] = []);
+  MODELS.forEach(m => {
+    const cat = m.category || "Other";
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push(m);
+  });
+
+  Object.entries(groups).forEach(([cat, models]) => {
+    if (!models.length) return;
+
+    const section = document.createElement("section");
+    section.className = "section";
+    section.dataset.cat = cat;
+
+    const heading = document.createElement("h2");
+    heading.className = "section-title";
+    heading.textContent = cat;
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    models.forEach(m => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = m.url;
+      // same-tab navigation, no opener leak
+      a.rel = "noopener";
+      a.dataset.title = (m.title || m.url).toLowerCase();
+
+      // thumbnail
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "thumb-wrap";
+
+      if (m.thumbnail) {
+        const img = document.createElement("img");
+        img.alt = m.title || "";
+        img.loading = "lazy";
+        img.src = m.thumbnail;
+        img.onerror = function () {
+          thumbWrap.innerHTML = placeholderSVG();
+        };
+        thumbWrap.appendChild(img);
+      } else {
+        thumbWrap.innerHTML = placeholderSVG();
+      }
+
+      // body
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "card-title";
+      titleEl.textContent = m.title || m.url;
+
+      const authorEl = document.createElement("div");
+      authorEl.className = "card-author";
+      authorEl.textContent = m.author ? "by " + m.author : "";
+
+      const hint = document.createElement("div");
+      hint.className = "card-vr-hint";
+      hint.textContent = "Open in Sketchfab →";
+
+      body.appendChild(titleEl);
+      if (m.author) body.appendChild(authorEl);
+      body.appendChild(hint);
+
+      a.appendChild(thumbWrap);
+      a.appendChild(body);
+      grid.appendChild(a);
+    });
+
+    section.appendChild(grid);
+    root.appendChild(section);
+  });
+
+  function placeholderSVG() {
+    return `<div class="thumb-placeholder">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 8L40 18V30L24 40L8 30V18L24 8Z" stroke="#888899" stroke-width="2" fill="none"/>
+        <path d="M24 8V40M8 18L40 30M40 18L8 30" stroke="#888899" stroke-width="1.5" opacity=".5"/>
+      </svg>
+    </div>`;
+  }
+
+  // ── search filter ──────────────────────────────────────────────────────
+  const searchEl = document.getElementById("search");
+  const noResults = document.getElementById("no-results");
+  const noResultsTerm = document.getElementById("no-results-term");
+
+  searchEl.addEventListener("input", () => {
+    const q = searchEl.value.trim().toLowerCase();
+
+    let anyVisible = false;
+
+    document.querySelectorAll(".section").forEach(section => {
+      let sectionVisible = false;
+      section.querySelectorAll(".card").forEach(card => {
+        const match = !q || card.dataset.title.includes(q);
+        card.classList.toggle("hidden", !match);
+        if (match) { sectionVisible = true; anyVisible = true; }
+      });
+      section.classList.toggle("hidden", !sectionVisible);
+    });
+
+    noResults.style.display = anyVisible || !q ? "none" : "block";
+    noResultsTerm.textContent = q;
+  });
+})();
+</script>
+</body>
+</html>
