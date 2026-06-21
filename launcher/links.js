@@ -47,6 +47,21 @@ const MODELS = [
     thumbnail: "https://media.sketchfab.com/models/bab90b3131d74b699a428d0804d6e9c6/thumbnails/abd15d93c79b4a4bb3533b853c3f7f3a/a0c970426c214b14965c632c461d07f2.jpeg",
   },
 
+  {
+    url: "https://sketchfab.com/3d-models/opera-de-paris-point-cloud-f2d533818fe74ab09a06a5d3d8938fe9",
+    category: "Architecture & Heritage",
+    title: "Opéra de Paris (Point Cloud)",
+    author: "Benoît Rogez",
+    thumbnail: "https://media.sketchfab.com/models/f2d533818fe74ab09a06a5d3d8938fe9/thumbnails/43175d7af5604cd5ac4618d8416bb0ed/720x405.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/paleontology-gallery-mnhn-paris-57947916b4ee43aabaed81b03a6286ec",
+    category: "Architecture & Heritage",
+    title: "Paleontology gallery - MNHN, Paris",
+    author: "Benoît Rogez",
+    thumbnail: "https://media.sketchfab.com/models/57947916b4ee43aabaed81b03a6286ec/thumbnails/bacde5edeb7a410f914961925458d310/720x405.jpeg",
+  },
+
   // ── Nature & Landscape ───────────────────────────────────────────────────
   {
     url: "https://sketchfab.com/3d-models/costa-rica-map-1400000-scale-650788479eac48f9a754df86b33aa78e",
@@ -65,6 +80,41 @@ const MODELS = [
 
   // ── Vehicles & Mechanical ────────────────────────────────────────────────
   {
+    url: "https://sketchfab.com/3d-models/millennium-falcon-2c0783d083e44b959c691682b4cb1f16",
+    category: "Vehicles & Mechanical",
+    title: "Millennium Falcon",
+    author: "fredbear1211",
+    thumbnail: "https://media.sketchfab.com/models/2c0783d083e44b959c691682b4cb1f16/thumbnails/95de14437f9f40f9aed7028635688ece/7cd49e1e86b345b98cff914ccfd0729d.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/2025-bmw-m3-cs-touring-ebda8c29a8ef4ec789391e918d52ef55",
+    category: "Vehicles & Mechanical",
+    title: "2025 BMW M3 CS Touring",
+    author: "Ddiaz Design",
+    thumbnail: "https://media.sketchfab.com/models/ebda8c29a8ef4ec789391e918d52ef55/thumbnails/15e78fb6fe624a848f326380b87dee76/6c42188509884a8393eb4ecd8b69e5ab.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/2021-porsche-911-targa-4s-heritage-design-992-0e118f0e927645a1876a4f213cddb0f0",
+    category: "Vehicles & Mechanical",
+    title: "2021 Porsche 911 Targa 4S Heritage Design (992)",
+    author: "Ddiaz Design",
+    thumbnail: "https://media.sketchfab.com/models/0e118f0e927645a1876a4f213cddb0f0/thumbnails/8592a9ddfdaa404884ee0e3d270f3cee/3c430fbef42549a58c2405158bf7cb35.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/lamborghini-countach-5000qv-wwwvecarzcom-309d92b27c1041a3ab79b8919e7d92b5",
+    category: "Vehicles & Mechanical",
+    title: "Lamborghini Countach 5000QV | www.vecarz.com",
+    author: "vecarz",
+    thumbnail: "https://media.sketchfab.com/models/309d92b27c1041a3ab79b8919e7d92b5/thumbnails/62908f07ec504f298fc4f8f36df6381a/bceb9023b44b44e895763a49ce443faf.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/1965-ac-shelby-427-cobra-52245170145d412795cb5a3fa2c0835c",
+    category: "Vehicles & Mechanical",
+    title: "1965 AC Shelby 427 Cobra",
+    author: "Ddiaz Design",
+    thumbnail: "https://media.sketchfab.com/models/52245170145d412795cb5a3fa2c0835c/thumbnails/cf0c564bc5204bcda5c564a9739bb712/bb9d668bc83240379efd29206240c289.jpeg",
+  },
+  {
     url: "https://sketchfab.com/3d-models/porsche-911-sc-engine-with-915-gearbox-5454444654c84c87bf84d1d9b1fc24eb",
     category: "Vehicles & Mechanical",
     title: "Porsche 911 SC Engine with 915 Gearbox",
@@ -73,6 +123,27 @@ const MODELS = [
   },
 
   // ── Spaces & Environments ────────────────────────────────────────────────
+  {
+    url: "https://sketchfab.com/3d-models/cyberpunk-city-fb512c49dcd54ce38f22a9f726d36d97",
+    category: "Spaces & Environments",
+    title: "Cyberpunk City",
+    author: "golukumar",
+    thumbnail: "https://media.sketchfab.com/models/fb512c49dcd54ce38f22a9f726d36d97/thumbnails/6b218e3bdcc34ac39bd384a4063c8605/330bc9bcaa514522978822748b236c21.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/cyberpunk-city-3f24e5c5bf924f46b30d9a392afa9624",
+    category: "Spaces & Environments",
+    title: "Cyberpunk City",
+    author: "golukumar",
+    thumbnail: "https://media.sketchfab.com/models/3f24e5c5bf924f46b30d9a392afa9624/thumbnails/7aeaab28ddc54de496bdaebfc2672943/bc36890b6a1a48b48fa3d09b63a92e12.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/f1-pit-stop-3de40c9f13a1438bb29382c378c49635",
+    category: "Spaces & Environments",
+    title: "F1 Pit Stop",
+    author: "adambatham",
+    thumbnail: "https://media.sketchfab.com/models/3de40c9f13a1438bb29382c378c49635/thumbnails/49b2faaf71514d268760e504d91b8d2d/de383ffd937e4ffabfdc8f64f375d44f.jpeg",
+  },
   {
     url: "https://sketchfab.com/3d-models/meta-island-vr-meeting-disco-baked-a7b5795d254e4ab1b0318ae0a3974916",
     category: "Spaces & Environments",
