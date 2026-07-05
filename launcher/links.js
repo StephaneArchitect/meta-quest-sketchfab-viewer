@@ -17,6 +17,7 @@ const CATEGORY_ORDER = [
   "Vehicles & Mechanical",
   "Spaces & Environments",
   "Science",
+  "Figures & People",
 ];
 
 const MODELS = [
@@ -238,5 +239,35 @@ const MODELS = [
     title: "Male reproductive system",
     author: "Ebers",
     thumbnail: "https://media.sketchfab.com/models/b77f14ee1cf743ffbac365b045598c48/thumbnails/fb8b17fa94994584ac6307a6c391b7ec/2ed9e7981cd54d619d31443bcffb6793.jpeg",
+  },
+
+  // ── Figures & People ──────────────────────────────────────────
+  {
+    url: "https://sketchfab.com/3d-models/whatareyoudoingstepbro-5a77caa8a12748d58c3dc09647f97202",
+    category: "Figures & People",
+    title: "whatareyoudoingstepbro???",
+    author: "Schmoldt5000",
+    thumbnail: "https://media.sketchfab.com/models/5a77caa8a12748d58c3dc09647f97202/thumbnails/120b6ec0fa30475b89b9db30527f47da/04ae2635dd3d4fadb370cb6d7fca459f.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/naked-korean-girl-sitting-eb8222ddb98e4e1fadadaaa413204d79",
+    category: "Figures & People",
+    title: "Naked Korean girl sitting",
+    author: "Ns4w 3D",
+    thumbnail: "https://media.sketchfab.com/models/eb8222ddb98e4e1fadadaaa413204d79/thumbnails/9322b32720ed4f769c93e346ded589b0/49d73186744848e496f3ab3788996055.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/cute-girl-sit-at-gym-3-d-scan-ec3adfadbbce491ebca21e22f3cd009b",
+    category: "Figures & People",
+    title: "Cute Girl Sit at Gym 3-D Scan",
+    author: "Little Pig",
+    thumbnail: "https://media.sketchfab.com/models/ec3adfadbbce491ebca21e22f3cd009b/thumbnails/d278dfb51cb441adac0360f2afb39b6e/79d3a0aabb6e461fbfab68d72aa8e252.jpeg",
+  },
+  {
+    url: "https://sketchfab.com/3d-models/3d-nude-female-free-age-restricted-content-part5-152bb775741a4be0a72bf70f869fb89f",
+    category: "Figures & People",
+    title: "3D_nude_female_free_Age restricted content_part5",
+    author: "VITU6018",
+    thumbnail: "https://media.sketchfab.com/models/152bb775741a4be0a72bf70f869fb89f/thumbnails/2776968f1311477195dc68c96307eab1/e3b0a1ee06094b18801b8ea93ac276fb.jpeg",
   },
 ];
