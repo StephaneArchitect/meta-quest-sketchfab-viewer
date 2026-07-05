@@ -13,7 +13,6 @@
       --surface2:  #25252d;
       --border:    #2e2e38;
       --accent:    #1caad4;
-      --accent-hov:#25c5f5;
       --text:      #e8e8f0;
       --muted:     #888899;
       --radius:    12px;
@@ -231,14 +230,7 @@
 <script src="links.js"></script>
 <script>
 (function () {
-  const CATEGORY_ORDER = [
-    "Architecture & Heritage",
-    "Nature & Landscape",
-    "Vehicles & Mechanical",
-    "Spaces & Environments",
-    "Science",
-  ];
-
+  // CATEGORY_ORDER comes from links.js (single source of truth), loaded above.
   const root = document.getElementById("sections-root");
 
   // ── build DOM ──────────────────────────────────────────────────────────
@@ -270,8 +262,7 @@
       const a = document.createElement("a");
       a.className = "card";
       a.href = m.url;
-      // same-tab navigation, no opener leak
-      a.rel = "noopener";
+      // same-tab navigation (default) — one tap straight to the Sketchfab page
       a.dataset.title = (m.title || m.url).toLowerCase();
 
       // thumbnail

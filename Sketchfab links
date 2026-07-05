@@ -1,47 +1,51 @@
-Sketchfab links
+SKETCHFAB LINKS — INBOX & TRIAGE LOG
+====================================
 
-https://sketchfab.com/3d-models/male-reproductive-system-b77f14ee1cf743ffbac365b045598c48
+The launcher's source of truth is now  launcher/links.js  (that is what the
+site renders and what GitHub Pages deploys). THIS file is just an inbox: paste
+new Sketchfab URLs under "TO TRIAGE" below, then move them into links.js.
 
-https://sketchfab.com/3d-models/abbaye-des-vaux-de-cernay-ec9430e8167e4a41b0ea7fb4570bed1c
-
-https://sketchfab.com/3d-models/mont-saint-michel-1km-above-24189ce5f6b6491dbdc2490cce84cfa8
-
-https://sketchfab.com/3d-models/medieval-chateau-and-village-fdf8b66292204b8aa5b4fbfbeb2a636b
-
-https://sketchfab.com/3d-models/chenonceau-with-historical-guided-tour-bab90b3131d74b699a428d0804d6e9c6
-
-https://sketchfab.com/3d-models/costa-rica-map-1400000-scale-650788479eac48f9a754df86b33aa78e
-
-https://sketchfab.com/3d-models/free-dirt-road-through-forest-c4676cdf7715484382400ff63faffd45
-
-https://sketchfab.com/3d-models/porsche-911-sc-engine-with-915-gearbox-5454444654c84c87bf84d1d9b1fc24eb
-
-https://sketchfab.com/3d-models/meta-island-vr-meeting-disco-baked-a7b5795d254e4ab1b0318ae0a3974916
-
-https://sketchfab.com/3d-models/cruise-ship-1f04b59633a446f7be6eaf240896af06
-
-https://sketchfab.com/3d-models/interior-7-ca0a4761ac514ed3a7d4a21d23e935eb
-
-https://sketchfab.com/3d-models/warehouse-free-low-poly-for-games-32eeb06ebf8a45db85ea5f98b26f33de
-
-https://sketchfab.com/3d-models/opera-de-paris-point-cloud-f2d533818fe74ab09a06a5d3d8938fe9
-
-https://sketchfab.com/3d-models/paleontology-gallery-mnhn-paris-57947916b4ee43aabaed81b03a6286ec
-
-https://sketchfab.com/3d-models/cyberpunk-city-fb512c49dcd54ce38f22a9f726d36d97
-
-https://sketchfab.com/3d-models/cyberpunk-city-3f24e5c5bf924f46b30d9a392afa9624
-
-https://sketchfab.com/3d-models/f1-pit-stop-3de40c9f13a1438bb29382c378c49635
-
-https://sketchfab.com/3d-models/millennium-falcon-2c0783d083e44b959c691682b4cb1f16
-
-https://sketchfab.com/3d-models/2025-bmw-m3-cs-touring-ebda8c29a8ef4ec789391e918d52ef55
-
-https://sketchfab.com/3d-models/2021-porsche-911-targa-4s-heritage-design-992-0e118f0e927645a1876a4f213cddb0f0
-
-https://sketchfab.com/3d-models/lamborghini-countach-5000qv-wwwvecarzcom-309d92b27c1041a3ab79b8919e7d92b5
-
-https://sketchfab.com/3d-models/1965-ac-shelby-427-cobra-52245170145d412795cb5a3fa2c0835c
+How to add a triaged link to the launcher:
+  1. Add a bare line to MODELS in launcher/links.js:
+       { url: "https://sketchfab.com/3d-models/...", category: "Architecture & Heritage" },
+  2. From launcher/ run:  node fetch-meta.js
+     (title, author and thumbnail are filled in automatically)
+  3. Validate everything any time with:  node fetch-meta.js --check
 
 
+TO TRIAGE (paste new links here)
+--------------------------------
+
+
+
+PARKED — undecided, not in the launcher (pull any into links.js when you want)
+-----------------------------------------------------------------------------
+DD_t4                     https://sketchfab.com/3d-models/dd-t4-6c541db225a143faacd2520fc96ec0bd
+And here's Zhorik         https://sketchfab.com/3d-models/and-heres-zhorik-b3715578007a46c491eae5a8605f25a2
+LADY IN BLUE              https://sketchfab.com/3d-models/lady-in-blue-b447eeca545b4a83a9cf45289005373f
+Liminal                   https://sketchfab.com/3d-models/liminal-de5ca2f46a42480cac8486d90dbfd3bc
+FlashBang                 https://sketchfab.com/3d-models/flashbang-a9f7e7fc744345ee9a163797080e6488
+
+
+INTENTIONALLY EXCLUDED — adult / joke scans, kept out of the launcher
+---------------------------------------------------------------------
+(preserved here only so the triage record is complete; not shown on the site)
+whatareyoudoingstepbro??? https://sketchfab.com/3d-models/whatareyoudoingstepbro-5a77caa8a12748d58c3dc09647f97202
+naked korean girl sitting https://sketchfab.com/3d-models/naked-korean-girl-sitting-eb8222ddb98e4e1fadadaaa413204d79
+cute girl sit at gym      https://sketchfab.com/3d-models/cute-girl-sit-at-gym-3-d-scan-ec3adfadbbce491ebca21e22f3cd009b
+3d nude female            https://sketchfab.com/3d-models/3d-nude-female-free-age-restricted-content-part5-152bb775741a4be0a72bf70f869fb89f
+
+
+ALREADY IN THE LAUNCHER (for reference — see launcher/links.js for the live list)
+---------------------------------------------------------------------------------
+Architecture & Heritage : Marlborough, Versailles | Marlborough, Streets of Montmartre,
+                          Dolmen de Bagneux (Saumur), Angers, Abbaye des Vaux de Cernay,
+                          Mont Saint Michel, Medieval chateau and village, Chenonceau,
+                          Opéra de Paris (point cloud), Paleontology gallery MNHN
+Nature & Landscape      : Earth, Costa Rica Map, Dirt Road Through Forest
+Vehicles & Mechanical   : Penske Corvette C2, Millennium Falcon, BMW M3 CS Touring,
+                          Porsche 911 Targa 4S Heritage, Shelby 427 Cobra,
+                          Lamborghini Countach, Porsche 911 SC engine + 915 gearbox
+Spaces & Environments   : Open Concept Modern Apartment, Cyberpunk City x2, F1 Pit Stop,
+                          Meta Island, Cruise Ship, interior (7), warehouse low-poly
+Science                 : Male reproductive system
